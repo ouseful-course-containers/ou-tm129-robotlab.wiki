@@ -13,7 +13,7 @@ Build files / scripts / Dockerfiles etc are available in the various branches of
 
 ### Issues
 
-This builds are all experimental and works in progress. Known issues include:
+The builds are all experimental and should be considered as works in progress (*issues and PRs welcome*). Known issues include:
 
 - when running `Robotlab` for the first time, you may be prompted *four times* to install various `wine` extensions. Accept each one (requires an internet connection).
 - desktop icons / shortcuts are missing;
