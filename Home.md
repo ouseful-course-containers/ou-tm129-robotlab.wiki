@@ -8,6 +8,8 @@ Experiments in running TM129 `Robotlab.exe` and `Neural.exe` applications under 
 
 The *XPRA*, *noVNC* and *RDP* solutions require using Docker.
 
+Build files / scripts / Dockerfiles etc are available in the various branches of this repo.
+
 Note that when running `Robotlab` for the first time, you may be prompoted *four times* to install various `wine` extensions. Accept each one (requires an internet connection).
 
 ## Running the Docker applications
