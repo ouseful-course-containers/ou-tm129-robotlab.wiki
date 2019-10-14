@@ -10,7 +10,16 @@ The *XPRA*, *noVNC* and *RDP* solutions require using Docker.
 
 Build files / scripts / Dockerfiles etc are available in the various branches of this repo.
 
-Note that when running `Robotlab` for the first time, you may be prompoted *four times* to install various `wine` extensions. Accept each one (requires an internet connection).
+
+### Issues
+
+This builds are all experimental and works in progress. Known issues include:
+
+- when running `Robotlab` for the first time, you may be prompted *four times* to install various `wine` extensions. Accept each one (requires an internet connection).
+- desktop icons / shortcuts are missing;
+- the applications should be in a more traditional place (not `/opt/Apps`);
+- file sharing (uploads / downloads) may be tricky, if not impossible;
+- there is no auth so services run wide open.
 
 ## Running the Docker applications
 
