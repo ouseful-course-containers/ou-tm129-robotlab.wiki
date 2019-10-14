@@ -2,10 +2,11 @@
 Experiments in running TM129 `Robotlab.exe` and `Neural.exe` applications under `wine` in various virtualised settings.
 
 - *XPRA*: view the applications via a browser using an HTML rendered remote desktop;
+- *noVNC*: view the applications via a browser using an HTML rendered remote desktop;
 - *RDP*: view the applications via a remote desktop displayed using an RDP client such as the cross-platform [Windows RDP client](https://docs.microsoft.com/en-us/windows-server/remote/remote-desktop-services/clients/remote-desktop-clients);
 - *Virtualbox*: view the applications using Virtualbox and the Virtualbox desktop GUI.
 
-The *RDP* and *XPRA* solutions require using Docker.
+The *XPRA*, *noVNC* and *RDP* solutions require using Docker.
 
 Note that when running `Robotlab` for the first time, you may be prompoted *four times* to install various `wine` extensions. Accept each one (requires an internet connection).
 
@@ -35,6 +36,48 @@ If you are running Docker on Digital Ocean and want to automatically install and
 #!/bin/bash
 docker run --name tm129x --shm-size 1g -p 3395:10000 -d ousefuldemos/tm129robotics-xpra-html5
 ```
+
+
+### noVNC Container
+
+*This is an old build using a [DIT4C container](https://github.com/dit4c/dockerfile-dit4c-container-x11). It's rather large, and may take up to 5 minutes to download and install...*
+
+To install and run in Docker, run the command:
+
+`docker run --rm -d -p 8085:8080 --name robotlab ousefulcoursecontainers/ou-tm129-robotlab:dit4c`
+
+and then visit the homepage on `localhost:8085`.
+
+If using Digital Ocean *User Data* to seed a droplet with the container, use:
+
+```
+#!/bin/bash
+docker run --rm -d -p 8085:8080 --name robotlab ousefulcoursecontainers/ou-tm129-robotlab:dit4c
+```
+
+View the service in your browser at `IPADDRESS:8085`.
+
+Here's a view of the home page:
+
+<img class="wp-image-17837 aligncenter" src="https://ouseful.files.wordpress.com/2018/04/robotlab_dit4c.png" alt="" width="546" height="337" />
+
+Files can be uploaded to / downloaded from the container using the <em>File Management</em> link:
+
+<img class="wp-image-17836 aligncenter" src="https://ouseful.files.wordpress.com/2018/04/robotlab_dit4c_file.png" alt="" width="511" height="207" />
+
+The <em>Linux Desktop Session</em> link takes you to a Linux desktop. Several tools are available in the toolbar at the top of the desktop, including a terminal and the RobotLab application.
+
+<img class="wp-image-17835 aligncenter" src="https://ouseful.files.wordpress.com/2018/04/robotlab_dit4c_desktop.png" alt="" width="396" height="291" />
+
+Clicking on the RobotLab icon runs it under wine - on first run we seem to get an update message. Maybe I need to run wine as part of the start-up procedure to handle this as part of the build process?
+
+<img class="wp-image-17834 aligncenter" src="https://ouseful.files.wordpress.com/2018/04/robotlab_dit4c_wineupdate.png" alt="" width="331" height="220" />
+
+As well as the RobotLab application, we can run other tools in the RobotLab suite, such as the <em>Neural</em> neural network package:
+
+<img class="wp-image-17833 aligncenter" src="https://ouseful.files.wordpress.com/2018/04/robotlab_dit4c_desktopapps.png" alt="" width="515" height="293" />
+
+Note that I haven't tested the student activities yet - this is still early days in just trying to work out what the tech requirements are and how the workflow / student user experience might play out...
 
 ### RDP Container
 
